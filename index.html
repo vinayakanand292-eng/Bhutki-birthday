@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1d7">
+<title>Bhutki — A Little World Made Just for You</title>
+<style>
+:root{--ink:#38252c;--berry:#9d3154;--gold:#e5b84f;--cream:#fff6e8;--peach:#ffe1c7;--plum:#211326}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+body{background:linear-gradient(145deg,#fff8ec,#ffe7d1 55%,#fff2d7);overflow-x:hidden}
+button{font:600 15px system-ui;border:0;border-radius:999px;padding:13px 22px;background:var(--berry);color:white;box-shadow:0 7px 18px #9d315433;cursor:pointer;transition:.2s}
+button:active{transform:scale(.96)}button.secondary{background:#fff;color:var(--berry);border:1px solid #e7b7a6}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:520px;min-height:100svh;margin:auto;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 5%,#fffdf5,#fff0dd 55%,#ffe6d0)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font:12px system-ui;letter-spacing:.12em;color:#815c60}
+.pill{background:#fff9ef;border:1px solid #f0d9c7;border-radius:30px;padding:8px 12px}
+main{padding:20px 22px 34px;min-height:calc(100svh - 54px);display:flex;align-items:center;justify-content:center}
+.scene{display:none;width:100%;text-align:center;animation:rise .65s ease both}.scene.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.kicker{font:700 10px system-ui;letter-spacing:.24em;color:#b17b54;text-transform:uppercase}
+h1{font-size:clamp(34px,9vw,54px);line-height:1.02;margin:14px 0;color:#8e294c;font-weight:500}
+h2{font-size:clamp(25px,7vw,36px);font-weight:500;margin:10px 0 14px}
+p{font-size:16px;line-height:1.65;color:#70545a}
+.small{font:12px system-ui;color:#98777a}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.art{margin:24px auto;position:relative;max-width:330px;min-height:190px;display:grid;place-items:center}
+.switch{width:76px;height:126px;background:#fff;border:5px solid #f1dfca;border-radius:24px;position:relative;margin:18px auto;box-shadow:0 12px 24px #a36c4a22;cursor:pointer}
+.switch:before{content:"";position:absolute;width:48px;height:48px;left:9px;top:8px;border-radius:15px;background:#f7d9b8;transition:.4s}
+.switch.on:before{top:61px;background:#a83b5b;box-shadow:0 0 20px #d98aa1}
+.finger{font-size:38px;position:absolute;right:-34px;bottom:-12px;animation:tap 1s infinite alternate}
+@keyframes tap{to{transform:translateY(-8px)}}
+.tree{height:220px;width:270px;position:relative;margin:auto}
+.trunk{position:absolute;bottom:0;left:50%;width:8px;height:100px;background:#9b7152;transform:translateX(-50%);border-radius:8px}
+.branch{position:absolute;bottom:70px;left:50%;width:170px;height:105px;border-top:5px solid #9b7152;border-radius:50%;transform:translateX(-50%)}
+.branch:before,.branch:after{content:"";position:absolute;top:0;width:95px;height:85px;border-top:4px solid #9b7152}
+.branch:before{left:0;transform:rotate(-40deg)}.branch:after{right:0;transform:rotate(40deg)}
+.blossom{position:absolute;font-size:23px;animation:bloom 1.4s ease both;filter:drop-shadow(0 2px 2px #d7a54a55)}
+@keyframes bloom{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}
+.cake{font-size:110px;filter:drop-shadow(0 10px 10px #8e294c22)}
+.candles{font-size:25px;letter-spacing:7px;animation:flicker .6s infinite alternate}
+@keyframes flicker{to{opacity:.6;transform:scale(.96)}}
+.balloon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:300px;margin:24px auto}
+.balloon{height:94px;border-radius:50% 50% 46% 46%;color:#fff;font:700 22px system-ui;display:grid;place-items:center;position:relative;cursor:pointer;box-shadow:inset -8px -8px 0 #00000012,0 7px 12px #8e294c18}
+.balloon:after{content:"";position:absolute;bottom:-21px;width:1px;height:24px;background:#a98b7b}
+.balloon:nth-child(6n+1){background:#e9a1a1}.balloon:nth-child(6n+2){background:#f0c45d}.balloon:nth-child(6n+3){background:#8ec7c0}.balloon:nth-child(6n+4){background:#a8a1d9}.balloon:nth-child(6n+5){background:#edaa72}.balloon:nth-child(6n){background:#83b9d0}
+.balloon.pop{animation:pop .28s forwards}@keyframes pop{to{opacity:0;transform:scale(1.7)}}
+.quiz{display:grid;gap:10px;margin:20px auto;max-width:350px}.quiz button{background:#fffaf2;color:#754956;border:1px solid #eed6c4;box-shadow:none;border-radius:14px;text-align:left}
+.quiz button.chosen{background:#f8d8d1;border-color:#bd7181}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.photo{height:155px;border:2px dashed #d9ad8c;border-radius:14px;background:linear-gradient(135deg,#fff8ed,#f8dfcf);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#a37a70;font:12px system-ui}
+.photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}.photo span{font-size:30px;margin-bottom:7px}
+.letter{background:#fffaf1;border:1px solid #edd9c4;box-shadow:0 14px 35px #8d59601c;padding:26px 22px;text-align:left;max-width:360px;margin:22px auto;transform:rotate(-1deg);font-size:17px;line-height:1.8}
+.letter .sign{color:#9d3154;font-style:italic;text-align:right}
+.scratch{width:250px;height:250px;border-radius:50%;margin:22px auto;background:radial-gradient(circle,#fff0c8,#d9a85a);border:8px solid #d7b36e;display:grid;place-items:center;box-shadow:0 10px 25px #4c273422;cursor:pointer;font-size:72px;position:relative;overflow:hidden}
+.scratch.reveal{background:#fff4df}.room{height:260px;max-width:340px;margin:20px auto;border:9px solid #fff9ed;border-radius:18px;background:linear-gradient(#f7d9bd 0 65%,#b88d70 65%);display:grid;place-items:center;box-shadow:0 12px 25px #75495622;font-size:70px}
+.bouquet{font-size:105px;animation:sway 2s infinite alternate;transform-origin:bottom}@keyframes sway{to{transform:rotate(7deg)}}
+.petal{position:fixed;top:-30px;font-size:20px;pointer-events:none;animation:fall 5s linear forwards;z-index:10}@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.2}}
+.dark{background:radial-gradient(circle at 50% 30%,#452b42,#1d1324 70%);color:#fff1df;border-radius:20px;padding:30px 15px}.dark p{color:#e7cbd0}.dark h1,.dark h2{color:#f5d27f}
+.fire{font-size:30px;letter-spacing:8px;animation:twinkle .8s infinite alternate}@keyframes twinkle{to{filter:brightness(1.7);transform:scale(1.06)}}
+.progress{height:3px;background:#f0ddce}.bar{height:3px;width:0;background:#a83b5b;transition:width .3s}
+@media(max-height:700px){main{padding-top:8px;padding-bottom:20px}.art{margin:10px auto;min-height:150px}.tree{transform:scale(.85);margin:-8px auto}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><span class="pill">A LITTLE SURPRISE FOR YOU</span><span id="count">01 / 11</span></header><div class="progress"><div class="bar" id="bar"></div></div>
+<main>
+<section class="scene active" data-title="Start">
+<div class="kicker">psst… someone planned something</div><h1>Surprise,<br>Bhutki!</h1><p>Lights? Quick! Go on, tap the switch.</p>
+<div class="switch" id="switch" role="button" aria-label="Turn on surprise"><span class="finger">👆</span></div>
+<div class="small">Tap the switch to begin ✨</div>
+</section>
+<section class="scene" data-title="Flower heart">
+<div class="kicker">chapter one · made with little wishes</div><h2>A little garden<br>for you</h2><div class="tree" id="tree"><div class="branch"></div><div class="trunk"></div></div>
+<p>Every flower is a wish for your happiness.</p><div class="actions"><button onclick="bloomTree()">Grow the heart</button><button class="secondary" onclick="next()">Continue</button></div>
+</section>
+<section class="scene" data-title="Birthday reveal">
+<div class="kicker">it's officially your day</div><div class="art"><div style="font-size:80px">🌼💛🌼</div></div><h1>Happy Birthday,<br>Bhutki!</h1><p>And just like that, you're turning another page of your beautiful story.</p><div class="actions"><button onclick="next()">Continue</button></div>
+</section>
+<section class="scene" data-title="Make a wish">
+<div class="kicker">the cake · make a wish</div><h2>Make a wish…</h2><div class="cake">🎂</div><div class="candles" id="flames">🕯️ 🕯️ 🕯️</div><p>Take a deep breath and make it count.</p><div class="actions"><button onclick="blow()">Blow the candles</button></div><p class="small" id="wishmsg">Your wish is safe with the universe.</p><div class="actions"><button class="secondary" onclick="next()">Continue</button></div>
+</section>
+<section class="scene" data-title="Balloons">
+<div class="kicker">birthday balloons · look up</div><h2>Your name, in balloons</h2><p>Tap each balloon to pop them!</p><div class="balloon-grid" id="balloons"></div><p class="small" id="balloonmsg">Pop all the balloons to reveal your name.</p><div class="actions"><button class="secondary" onclick="next()">Continue</button></div>
+</section>
+<section class="scene" data-title="Quiz">
+<div class="kicker">one more thing · birthday quiz</div><h2>Proof that you're<br>the fun one</h2><p>Choose the answer that feels most like you.</p><div class="quiz" id="quiz"></div><p class="small" id="quizmsg">No wrong answers. This is your day!</p><div class="actions"><button onclick="next()">Continue</button></div>
+</section>
+<section class="scene" data-title="Photo exhibit">
+<div class="kicker">your year, in photos</div><h2>Exhibit A: Your year</h2><p>A tiny gallery of moments worth keeping.</p><div class="gallery" id="gallery">
+<label class="photo"><img src="assets/bhutki-memory-1.png" alt="Bhutki memory 1"><input type="file" accept="image/*" hidden onchange="loadPhoto(event,0)"></label>
+<label class="photo"><img src="assets/bhutki-memory-2.png" alt="Bhutki memory 2"><input type="file" accept="image/*" hidden onchange="loadPhoto(event,1)"></label>
+<label class="photo"><img src="assets/bhutki-memory-3.jpg" alt="Bhutki memory 3"><input type="file" accept="image/*" hidden onchange="loadPhoto(event,2)"></label>
+<label class="photo"><img src="assets/bhutki-memory-4.jpg" alt="Bhutki memory 4"><input type="file" accept="image/*" hidden onchange="loadPhoto(event,3)"></label>
+</div><div class="actions"><button onclick="next()">Continue</button></div>
+</section>
+<section class="scene" data-title="Letter">
+<div class="kicker">open when you're ready</div><h2>A little letter<br>just for you</h2><div class="letter"><div>Dear Bhutki,</div><p>Today is all about you. I hope this year brings you beautiful surprises, genuine happiness, new adventures and countless reasons to smile.</p><p>Thank you for being such a special part of the memories. Keep shining, keep laughing, and never stop being wonderfully you.</p><div class="sign">With lots of love,<br>Vinayak Anand ❤️</div></div><div class="actions"><button onclick="next()">Next surprise</button></div>
+</section>
+<section class="scene dark" data-title="Best friends">
+<div class="kicker" style="color:#f3d48e">one more thread · a tiny challenge</div><h2>Best friends,<br>by hand</h2><p>Tap the heart to reveal a little handmade surprise.</p><div class="scratch" id="scratch" onclick="revealHeart()">🪡</div><p id="scratchmsg">A little patience, a lot of heart.</p><div class="actions"><button onclick="next()">Continue</button></div>
+</section>
+<section class="scene dark" data-title="Room reveal">
+<div class="kicker" style="color:#f3d48e">the room reveal</div><h2>Look what we found!</h2><p>A little corner full of birthday energy.</p><div class="room" id="room">🎈🎁🐻</div><div class="actions"><button onclick="revealRoom()">Open the surprise</button><button class="secondary" onclick="next()">Continue</button></div><p class="small" id="roommsg">Tap to reveal the room.</p></section>
+<section class="scene dark" data-title="Finale">
+<div class="kicker" style="color:#f3d48e">one last thing</div><div class="bouquet">💐</div><h2>You get flowers too.</h2><p>Tap to shower the screen with petals.</p><div class="actions"><button onclick="petalRain()">Release the petals</button><button class="secondary" onclick="next()">One last thing →</button></div></section>
+<section class="scene dark" data-title="Happy Birthday">
+<div class="fire">✦ ✧ ✨ ✧ ✦</div><div class="bouquet">💐</div><h1>BHUTKI</h1><h2>Happy Birthday! ❤️</h2><p>May your days be soft, your dreams be big, and your life be full of beautiful chapters.</p><p class="small">Made with love, just for you.</p><div class="actions"><button onclick="petalRain()">More magic ✨</button><button class="secondary" onclick="restart()">Watch again</button></div></section>
+</main></div>
+
+<div id="lightbox" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:#160f20ee;z-index:30;align-items:center;justify-content:center;padding:20px">
+<img id="lightboxImg" style="max-width:100%;max-height:90vh;border:5px solid #fff8ed;border-radius:12px;object-fit:contain">
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];let idx=0, popped=0, quizDone=0;
+function show(i){idx=Math.max(0,Math.min(scenes.length-1,i));scenes.forEach((s,n)=>s.classList.toggle('active',n===idx));document.getElementById('count').textContent=String(idx+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');document.getElementById('bar').style.width=((idx+1)/scenes.length*100)+'%';window.scrollTo(0,0)}
+function next(){show(idx+1)}function restart(){show(0)}
+document.getElementById('switch').addEventListener('click',e=>{e.currentTarget.classList.add('on');setTimeout(()=>{bloomTree();show(1)},550)});
+function bloomTree(){const t=document.getElementById('tree');if(t.querySelector('.blossom'))return;const positions=[[40,22],[75,3],[110,30],[145,0],[180,25],[15,65],[55,75],[95,60],[135,72],[175,65],[210,55],[80,105],[155,105],[115,130]];positions.forEach(([x,y],i)=>{let f=document.createElement('span');f.className='blossom';f.textContent=['🌼','🌸','💛'][i%3];f.style.left=x+'px';f.style.top=y+'px';f.style.animationDelay=(i*.08)+'s';t.appendChild(f)})}
+function blow(){document.getElementById('flames').textContent='✨  ✨  ✨';document.getElementById('wishmsg').textContent='Wish sent! May it find its way to you. 💛'}
+const letters='BHUTKI'.split('');const bg=document.getElementById('balloons');letters.forEach((l,i)=>{let b=document.createElement('button');b.className='balloon';b.textContent='?';b.style.padding='0';b.onclick=()=>{if(b.classList.contains('pop'))return;b.textContent=l;b.classList.add('pop');popped++;document.getElementById('balloonmsg').textContent=popped===letters.length?'BHUTKI! That name deserves all the balloons. 🎉':`${popped} of ${letters.length} popped!`;};bg.appendChild(b)});
+const questions=[['What should a birthday have most?',['Cake 🍰','Laughter 😂','All the love 💛']],['Best birthday plan?',['A little adventure 🌈','Lots of food 🍕','All your favourite people 🫶']],['One wish for this year?',['Big dreams ✨','Peace & happiness 🌷','Everything beautiful 💫']]];
+const q=document.getElementById('quiz');questions.forEach((item,i)=>{let wrap=document.createElement('div');wrap.innerHTML=`<p style="font-weight:bold;margin-bottom:5px">${i+1}. ${item[0]}</p>`;let opts=document.createElement('div');opts.style.display='grid';opts.style.gap='7px';item[1].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{[...opts.children].forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');quizDone++;document.getElementById('quizmsg').textContent='Excellent choice! You deserve all of it. 💛'};opts.appendChild(b)});wrap.appendChild(opts);q.appendChild(wrap)});
+function loadPhoto(e,i){let file=e.target.files[0];if(!file)return;let url=URL.createObjectURL(file);let label=e.target.closest('.photo');let img=label.querySelector('img');if(!img){img=document.createElement('img');label.prepend(img)}img.src=url;img.alt=`Memory ${i+1}`;}
+function revealHeart(){const s=document.getElementById('scratch');s.classList.add('reveal');s.textContent='💛';document.getElementById('scratchmsg').textContent='A little handmade reminder: you are loved and celebrated.'}
+function revealRoom(){document.getElementById('room').textContent='🎉 🐶 🧸 🎁 🐱';document.getElementById('roommsg').textContent='Surprise! A room full of birthday cheer. 💛'}
+function petalRain(){for(let i=0;i<28;i++){let p=document.createElement('span');p.className='petal';p.textContent=['🌼','🌸','💛','✨'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),7000)}}
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').style.display='flex'}));
+show(0);
+</script></body></html>
